@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bothalla</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="titlebar pywebview-drag-region">
+    <button class="win-btn back" id="back" aria-label="back" data-icon="arrow-left" hidden></button>
+    <span class="brand" id="title">bothalla</span>
+    <div class="win">
+      <button class="win-btn" id="minimize" aria-label="minimize" data-icon="minus"></button>
+      <button class="win-btn close" id="close" aria-label="close" data-icon="x"></button>
+    </div>
+  </header>
+
+  <!-- main -->
+  <main class="page" data-page="main">
+    <div class="status" id="status" data-state="idle">
+      <span class="dot"></span>
+      <span class="status-text" id="status-text">inactive</span>
+      <span class="runtime" data-icon-before="timer" data-tip="farming time this session"><span id="runtime">0:00:00</span></span>
+    </div>
+
+    <section class="hero">
+      <button class="run" id="run" aria-label="start farming" data-running="false">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring-track" cx="50" cy="50" r="47"/>
+          <circle class="ring-fill" id="ring" cx="50" cy="50" r="47" pathLength="100"/>
+        </svg>
+        <svg class="morph" viewBox="0 0 24 24" aria-hidden="true"><path id="morph"/></svg>
+        <span class="run-label" id="run-label">start</span>
+      </button>
+
+      <div class="controls">
+        <div class="field" id="match-field" data-tip="">
+          <span class="field-head"><span>match length</span><output id="match_time-out"></output></span>
+          <input type="range" data-key="match_time" aria-label="match length">
+        </div>
+        <div class="tools">
+          <button class="tool" id="go-settings" data-icon="settings" data-tip="settings" aria-label="settings"></button>
+          <button class="tool" id="oops" data-icon="rotate-ccw" data-tip="retry disconnect / reconnect (oops)" aria-label="retry disconnect / reconnect"></button>
+          <button class="tool" id="toggle-window" data-icon="eye" data-tip="hide brawlhalla window" aria-label="hide brawlhalla window"></button>
+          <button class="tool" id="launch" data-icon="power" data-tip="start brawlhalla" aria-label="start brawlhalla"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="totals">
+      <div class="stat games" data-icon-before="gamepad-2" data-tip="games played this session"><b id="total-games">0</b><small>games</small></div>
+      <div class="stat gold" data-icon-before="coins" data-tip="estimated gold this session"><b id="total-gold">0</b><small>gold</small></div>
+      <div class="stat exp" data-icon-before="sparkles" data-tip="estimated xp this session"><b id="total-exp">0</b><small>xp</small></div>
+    </section>
+
+    <section class="cap" id="cap" data-tip="brawlhalla stops giving xp at about 13,000 per session. turn on rate limit detection in settings to wait it out automatically.">
+      <div class="cap-head">
+        <span id="rates">– xp/h · – gold/h</span>
+        <span class="cap-eta" id="cap-text">xp cap 0%</span>
+      </div>
+      <div class="bar"><span class="bar-fill" id="cap-fill"></span></div>
+    </section>
+  </main>
+
+  <!-- settings -->
+  <section class="page" data-page="settings" hidden>
+    <div class="tabbar">
+      <nav class="tabs" role="tablist" id="tabs">
+        <span class="tab-pill" aria-hidden="true"></span>
+        <button role="tab" data-tab="loop" aria-selected="true">loop</button>
+        <button role="tab" data-tab="input">input</button>
+        <button role="tab" data-tab="sound">sound</button>
+        <button role="tab" data-tab="other">other</button>
+      </nav>
+      <button class="tool small" id="go-help" data-icon="circle-question-mark" data-tip="help" aria-label="help"></button>
+    </div>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <!-- help -->
+  <section class="page" data-page="help" hidden>
+    <details class="card">
+      <summary data-icon-before="book-open">instructions <span class="chev" data-icon="chevron-down"></span></summary>
+      <div class="card-body">
+        <ol class="steps">
+          <li>make a custom game room</li>
+          <li>apply the settings below</li>
+          <li>select a legend to farm</li>
+          <li>press the start button!</li>
+        </ol>
+        <h4>game rule</h4>
+        <ul class="facts">
+          <li>game mode: crew battle</li><li>stocks: 99</li><li>match time: 25 minutes</li>
+          <li>mapset: (tournament) 1v1</li><li>max players: 2</li>
+        </ul>
+        <h4>lobby</h4>
+        <ul class="facts"><li>map selection: random</li><li>disable friend/clan join</li></ul>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary data-icon-before="info">faq <span class="chev" data-icon="chevron-down"></span></summary>
+      <div class="card-body">
+        <h4>why crew battle?</h4>
+        <p>because it has 25 minute game option and the less time you spend in game menus, the more exp youre gonna get (i think lol)</p>
+        <a class="link" data-href="https://discord.com/channels/829496409681297409/1240709211642527824/1240710940140503170" data-icon-before="external-link">jam 05/17/2024</a>
+        <p>xp and gold requires active participation and different modes calculate participation differently so bot is too dumb for ffa basically, because ffa requires actually doing damage and kills</p>
+        <a class="link" data-href="https://discord.com/channels/829496409681297409/829503904190431273/1160557662145097898" data-icon-before="external-link">sovamorco 10/08/2023</a>
+        <h4>exp rate limit</h4>
+        <p>Around 5 hours or once you earn around 13000 XP, you have to stop farming for about 45-50 minutes to reset the XP limit.</p>
+        <a class="link" data-href="https://discord.com/channels/829496409681297409/829503904190431273/1163246039197831198" data-icon-before="external-link">jeffriesuave 10/16/2023</a>
+        <p class="note">*most people are reporting a wait time between 30 to 60 minutes</p>
+      </div>
+    </details>
+
+    <a class="link kofi" data-href="https://ko-fi.com/lusting" data-icon-before="heart">buy me a coffee!</a>
+
+    <div class="update">
+      <button class="btn" id="check-update" data-icon-before="refresh-cw">check for updates</button>
+      <span class="update-text" id="update-text"></span>
+      <a class="link" id="update-link" hidden data-icon-before="download"></a>
+    </div>
+    <p class="version" id="version"></p>
+  </section>
+
+  <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+</div>
+<script src="icons.js"></script>
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
