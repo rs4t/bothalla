@@ -1,6 +1,7 @@
 import dearpygui.dearpygui as dpg
 from ..base import BaseView
 from ... import icons
+from ...status import STATE_COLORS, classify_status
 
 class MainView(BaseView):
     def build(self):
@@ -85,5 +86,27 @@ class MainView(BaseView):
 
             # status text
             dpg.add_spacer()
-            dpg.add_button(label='inactive', width=260, height=24, tag='farm_status')
+            self.add_status_row(width=260)
+
+    def add_status_row(self, width, height=24):
+        """colored dot + status label; the dot eases to the state's color on the main thread"""
+        with dpg.group(horizontal=True):
+            with dpg.drawlist(width=12, height=height):
+                dot = dpg.draw_circle([6, height / 2], 4, fill=STATE_COLORS['idle'], color=[0, 0, 0, 0])
+            dpg.add_button(label='inactive', width=width - 18, height=height, tag='farm_status')
             dpg.bind_item_theme(dpg.last_item(), '__statusTextTheme')
+        if not self.gui:
+            return
+        shown = {'state': 'idle', 'color': STATE_COLORS['idle']}
+
+        def set_color(color):
+            shown['color'] = color
+            dpg.configure_item(dot, fill=color)
+
+        def hook(now):
+            state = classify_status(self.interface.status_text, bool(self.gui.farmer.running))
+            if state != shown['state']:
+                shown['state'] = state
+                self.animator.animate('status-dot', shown['color'], STATE_COLORS[state], 0.25, set_color)
+
+        self.gui.frame_hooks.append(hook)

@@ -2,6 +2,7 @@ import dearpygui.dearpygui as dpg
 from . import icons
 
 class Interface:
+    status_text = 'inactive'  # read by the main-thread status dot hook
 
     def get(self, tag):
         if dpg.does_item_exist(tag):
@@ -52,4 +53,6 @@ class Interface:
             self.configure('run_button_tooltip', default_value='start')
 
     def update_status(self, text):
+        # may run on the farmer thread: only store + set label, never animate here
+        self.status_text = text
         dpg.configure_item('farm_status', label=text)
