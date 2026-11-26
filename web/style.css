@@ -54,7 +54,7 @@ svg.i { width: 16px; height: 16px; flex: none; }
   padding: 0 4px 0 12px;
 }
 .titlebar:has(.back:not([hidden])) { padding-left: 4px; }
-.brand { flex: 1; font-weight: 600; letter-spacing: .02em; color: var(--text-pink-dim); transition: color var(--t) var(--ease); }
+.brand { flex: 1; align-self: stretch; display: flex; align-items: center; font-weight: 600; letter-spacing: .02em; color: var(--text-pink-dim); transition: color var(--t) var(--ease); }
 .win { display: flex; }
 .win-btn {
   width: 32px; height: 26px; border-radius: 7px; display: grid; place-items: center;
