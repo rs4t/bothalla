@@ -360,3 +360,9 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(.95); box-sh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
 }
+
+/* help can grow past a comfortable window height when both sections are open: scroll inside, like settings */
+.page[data-page="help"] { max-height: 578px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.page[data-page="help"]::-webkit-scrollbar { width: 6px; }
+.page[data-page="help"]::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--hover-2); }
+.page[data-page="help"]::-webkit-scrollbar-thumb:hover { background: var(--accent); }
