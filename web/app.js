@@ -329,8 +329,10 @@ function wireSettings() {
 
   // hotkeys: click, then press a key (esc cancels)
   $$('[data-hotkey]').forEach(btn => btn.addEventListener('click', async () => {
-    const all = $$('[data-hotkey]');
-    all.forEach(b => b.disabled = b !== btn);
+    if ($('.key.listening')) return;  // enter/space while listening would otherwise re-arm the capture
+    const all = [...$$('[data-hotkey]'), ...$$('#menu-key button')];
+    all.forEach(b => b.disabled = true);
+    btn.blur();
     btn.classList.add('listening');
     btn.textContent = 'press…';
     setTip(btn, 'waiting for key, esc to cancel');

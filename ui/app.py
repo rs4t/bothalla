@@ -40,10 +40,10 @@ def session_payload(clock, farmer, now):
 def shutdown(config, farmer, keyseq, process):
     """on close: save settings, stop farming, release keys, show the game window again"""
     config.settings.save_all()
+    if farmer.running:  # also when the game window is already gone, or the farmer thread keeps the app alive
+        logger.info('stopping farmer')
+        farmer.stop()
     if process.get_hwnd():
-        if farmer.running:
-            logger.info('stopping farmer')
-            farmer.stop()
         keyseq.release_all()
         process.show()
 

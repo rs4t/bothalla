@@ -43,8 +43,9 @@ LAUNCH_TIMEOUT = 120  # seconds to wait for steam to start the game
 
 
 class Api:
-    """methods the page calls via pywebview.api.*. everything else is private: pywebview exposes
-    public attributes to js. each call runs on its own pywebview thread."""
+    """methods the page calls via pywebview.api.*. dependencies are underscore attributes so they are not
+    advertised to js, but pywebview can still resolve them by name: only ever load local, trusted pages.
+    each call runs on its own pywebview thread, so actions that start something take _action_lock."""
 
     def __init__(self, config, interface, process, keyseq, farmer, update, listener, window):
         self._config = config
@@ -56,6 +57,8 @@ class Api:
         self._listener = listener
         self._window = window  # callable -> pywebview window or None
         self._hotkey_lock = threading.Lock()
+        self._action_lock = threading.Lock()  # one start/oops/lobby action at a time; stopping is never blocked
+        self._launching = threading.Event()
 
     def _section(self, key):
         return settings_key_section(self._config.settings, key)
@@ -115,7 +118,11 @@ class Api:
         if self._farmer.running:
             self._farmer.stop()
         elif self._hwnd():
-            self._farmer.start(self._interface.get('match_time'), self._sequence('start'))
+            if self._action_lock.acquire(blocking=False):
+                try:
+                    self._farmer.start(self._interface.get('match_time'), self._sequence('start'))
+                finally:
+                    self._action_lock.release()
         else:
             logger.warning('brawlhalla window not found')
             self._status('brawlhalla window not found')
@@ -125,9 +132,14 @@ class Api:
     def oops(self):
         logger.info('oops pressed')
         if self._hwnd() and self._farmer.running:
-            self._farmer.pause()
-            self._keyseq.action(self._sequence('oops'), lambda: self._farmer.running, self._farmer.network)
-            self._farmer.pause()
+            if not self._action_lock.acquire(blocking=False):
+                return  # a retry is already running
+            try:
+                self._farmer.pause()
+                self._keyseq.action(self._sequence('oops'), lambda: self._farmer.running, self._farmer.network)
+                self._farmer.pause()
+            finally:
+                self._action_lock.release()
         else:
             self._status('not running')
 
@@ -149,6 +161,15 @@ class Api:
     def launch_game(self):
         if self._process.running():
             return True
+        if self._launching.is_set():
+            return False  # auto launch or an earlier click is already waiting on steam
+        self._launching.set()
+        try:
+            return self._launch()
+        finally:
+            self._launching.clear()
+
+    def _launch(self):
         logger.info('starting brawlhalla via steam')
         subprocess.run('cmd /c start steam://rungameid/291550', check=False, creationflags=0x08000000)
         self._status('starting brawlhalla...')
@@ -218,8 +239,13 @@ class Api:
         if not self._hwnd():
             self._status('brawlhalla window not found')
             return False
-        self._interface.run_button_update(True)
-        self._farmer.start(0, steps)
+        if not self._action_lock.acquire(blocking=False):
+            return False
+        try:
+            self._interface.run_button_update(True)
+            self._farmer.start(0, steps)
+        finally:
+            self._action_lock.release()
         return True
 
     def stop_setup(self):

@@ -38,3 +38,10 @@ def test_shutdown_without_game_window():
     config.settings.save_all.assert_called_once()
     farmer.stop.assert_not_called()
     process.show.assert_not_called()
+
+
+def test_shutdown_stops_running_farmer_even_without_game_window():
+    config, farmer, keyseq, process = MagicMock(), MagicMock(running=True), MagicMock(), MagicMock()
+    process.get_hwnd.return_value = None  # game crashed or was closed outside bothalla
+    shutdown(config, farmer, keyseq, process)
+    farmer.stop.assert_called_once()

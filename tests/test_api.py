@@ -109,3 +109,63 @@ def test_state_has_everything_the_page_needs(env):
 def test_resize_keeps_width(env):
     env.api.resize(412.6)
     assert env.window.resized == (340, 413)
+
+
+def _block_first_call(mock_method):
+    import threading
+    entered, release = threading.Event(), threading.Event()
+
+    def slow(*a, **k):
+        entered.set()
+        release.wait(5)
+
+    mock_method.side_effect = slow
+    return entered, release
+
+
+def test_double_oops_runs_one_sequence(env):
+    import threading
+    env.process.get_hwnd.return_value = 1
+    env.farmer.running = True
+    keyseq = env.api._keyseq
+    entered, release = _block_first_call(keyseq.action)
+    t = threading.Thread(target=env.api.oops)
+    t.start(); entered.wait(5)
+    env.api.oops()  # second click while the first sequence runs: ignored
+    release.set(); t.join(5)
+    assert keyseq.action.call_count == 1
+
+
+def test_stop_works_while_oops_runs(env):
+    import threading
+    env.process.get_hwnd.return_value = 1
+    env.farmer.running = True
+    entered, release = _block_first_call(env.api._keyseq.action)
+    t = threading.Thread(target=env.api.oops)
+    t.start(); entered.wait(5)
+    env.api.run()  # stop must never be blocked
+    release.set(); t.join(5)
+    env.farmer.stop.assert_called_once()
+
+
+def test_second_launch_while_launching_is_ignored(env, monkeypatch):
+    import threading
+    import ui.api as api_mod
+    calls = []
+    monkeypatch.setattr(api_mod.subprocess, 'run', lambda *a, **k: calls.append(a))
+    started = threading.Event()
+    state = {'n': 0}
+
+    def running():
+        state['n'] += 1
+        started.set()
+        return state['n'] > 3
+
+    env.process.running.side_effect = running
+    monkeypatch.setattr(api_mod.time, 'sleep', lambda s: None)
+    t = threading.Thread(target=env.api.launch_game)
+    env.api._launching.set()  # simulate a launch in progress
+    assert env.api.launch_game() is False
+    env.api._launching.clear()
+    t.start(); t.join(5)
+    assert len(calls) == 1
