@@ -101,13 +101,15 @@ class MainGUI:
         self._fit = {'page': page, 'frames': 2}
 
     def _fit_hook(self, now):
-        if not self._fit:
+        fit = self._fit  # nav callbacks run on dpg's callback thread and may replace it meanwhile
+        if not fit:
             return
-        self._fit['frames'] -= 1
-        if self._fit['frames'] > 0:
+        fit['frames'] -= 1
+        if fit['frames'] > 0:
             return
-        content = dpg.get_item_rect_size(self._fit['page'])[1]
+        content = dpg.get_item_rect_size(fit['page'])[1]
         frame = dpg.get_viewport_height() - dpg.get_viewport_client_height()  # title bar + borders
-        self._fit = None
+        if self._fit is fit:
+            self._fit = None
         if content > 0:
             self.interface.set_viewport_height(int(content + 2 * WINDOW_PAD + frame))

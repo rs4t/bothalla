@@ -39,3 +39,18 @@ def test_colors_animate():
     a.animate('c', [0, 0, 0, 255], [200, 100, 0, 255], 1.0, seen.append, now=0.0)
     a.tick(1.0)
     assert seen[-1] == [200, 100, 0, 255]
+
+
+def test_reanimate_during_final_update_survives():
+    # another thread (dpg callbacks) can re-animate a key while tick is finishing it
+    a = Animator()
+    seen = []
+
+    def on_update(v):
+        seen.append(v)
+        if v == 10 and len(seen) == 1:
+            a.animate('k', 10.0, 0.0, 1.0, seen.append, now=1.0)
+
+    a.animate('k', 0.0, 10.0, 1.0, on_update, now=0.0)
+    a.tick(1.0)
+    assert a.value('k') is not None  # the new animation was not deleted

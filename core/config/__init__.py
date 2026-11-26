@@ -11,7 +11,12 @@ class Config:
         self.theme = ThemeConfig()
 
         # resources
-        self.main_font = res_dir() / str(self.theme.get('fonts', 'main_file'))
-        self.bold_font = res_dir() / str(self.theme.get('fonts', 'bold_file'))
-        self.icon_font = res_dir() / str(self.theme.get('fonts', 'icon_file'))
+        self.main_font = self._font('main_file')
+        self.bold_font = self._font('bold_file')
+        self.icon_font = self._font('icon_file')
         self.icon = res_dir() / 'prawl-app.ico'
+
+    def _font(self, key):
+        # an old theme.cfg can name fonts that are no longer bundled (prawl's pixel fonts): use the default then
+        path = res_dir() / str(self.theme.get('fonts', key))
+        return path if path.is_file() else res_dir() / str(self.theme.default('fonts', key))
