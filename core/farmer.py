@@ -73,8 +73,7 @@ class Farmer:
 
         self.interface.update_status('inactive')
         if not self.running:
-            self.interface.configure('run_button', label='â')
-            self.interface.configure('run_button_tooltip', default_value='start')
+            self.interface.run_button_update(False)
 
     def pause(self):
         if self.running:

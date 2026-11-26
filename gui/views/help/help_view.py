@@ -1,5 +1,6 @@
 import dearpygui.dearpygui as dpg
 from ..base import BaseView
+from ... import icons
 
 class HelpView(BaseView):
     def build(self):
@@ -7,7 +8,7 @@ class HelpView(BaseView):
             with dpg.group(horizontal=True):
 
                 # back button
-                dpg.add_button(label='P', callback=self.callbacks.show_settings_group)
+                dpg.add_button(label=icons.BACK, callback=self.callbacks.show_settings_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
 
             with dpg.collapsing_header(label='instructions', bullet=True):
@@ -38,7 +39,7 @@ class HelpView(BaseView):
                     dpg.add_text('*most people are reporting a wait time between 30 to 60 minutes', wrap=0)
 
             dpg.add_spacer()
-            self.hyperlink('buy me a coffee!', 'https://ko-fi.com/phruut', icon='.', color=(255, 114, 121))
+            self.hyperlink('buy me a coffee!', 'https://ko-fi.com/phruut', icon=icons.HEART, color=(255, 138, 61))
             dpg.add_spacer()
             with dpg.group(horizontal=True):
                 dpg.add_button(label='check for updates', tag='update_button', callback=self.callbacks.update_button)

@@ -1,6 +1,7 @@
 
 import dearpygui.dearpygui as dpg
 from ..base import BaseView
+from ... import icons
 
 class SettingsView(BaseView):
     def build(self):
@@ -9,7 +10,7 @@ class SettingsView(BaseView):
             # button tabs
             with dpg.group(horizontal=True, show=True):
                 # back button
-                dpg.add_button(label='ö', width=20, height=20, callback=self.callbacks.show_main_group)
+                dpg.add_button(label=icons.BACK, width=20, height=20, callback=self.callbacks.show_main_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
                 # tab buttons
                 with dpg.child_window(width=204, height=20, always_use_window_padding=True):
@@ -21,7 +22,7 @@ class SettingsView(BaseView):
                         dpg.add_button(label='sound', tag='settings_tab_sound_button', width=44, height=16, callback=self.callbacks.settings_tab_button)
                         dpg.add_button(label='other', tag='settings_tab_other_button', width=44, height=16, callback=self.callbacks.settings_tab_button)
                 # help button
-                dpg.add_button(label='/', width=20, height=20, callback=self.callbacks.show_help_group)
+                dpg.add_button(label=icons.HELP, width=20, height=20, callback=self.callbacks.show_help_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
             dpg.add_spacer()
 
@@ -206,7 +207,7 @@ class SettingsView(BaseView):
                 dpg.add_text('amount to press light attack key to rejoin the game', wrap=190)
 
         with dpg.group(horizontal=True, show=False):
-            dpg.add_button(label='W', callback=self.callbacks.reset_general)
+            dpg.add_button(label=icons.RESET, callback=self.callbacks.reset_general)
             dpg.bind_item_font(dpg.last_item(), self.icon_font)
             with dpg.tooltip(dpg.last_item()):
                 dpg.add_text('reset all general settings', tag='reset_general_button_tooltip')
@@ -347,11 +348,11 @@ class SettingsView(BaseView):
                 )
                 with dpg.tooltip(ts.id):
                     dpg.add_text('plays a sound after the timer ends', wrap=190)
-                dpg.add_button(label='Ù', callback=self.callbacks.beep_sound)
+                dpg.add_button(label=icons.VOLUME, callback=self.callbacks.beep_sound)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('boop')
-                dpg.add_button(label='W', callback=self.callbacks.beep_reset)
+                dpg.add_button(label=icons.RESET, callback=self.callbacks.beep_reset)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('reset')

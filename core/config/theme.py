@@ -42,7 +42,7 @@ class ThemeConfig(Base):
             'main_size': 15,
             'bold_file': 'Inter-SemiBold.ttf',
             'big_size': 22,
-            'icon_file': 'Piconic.ttf',
+            'icon_file': 'lucide.ttf',
             'icon_size': 16,
         },
     }

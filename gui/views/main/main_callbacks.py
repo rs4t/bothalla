@@ -4,6 +4,7 @@ import logging
 from typing import Any
 from core._utils import calculate_exp, calculate_gold
 from ...utils import CooldownTimer
+from ... import icons
 
 logger = logging.getLogger('bothalla')
 
@@ -131,13 +132,13 @@ class MainCallbacks:
             self.process.hide()
             logger.info('brawlhalla window hidden')
             self.interface.update_status('brawlhalla window hidden')
-            self.interface.configure('toggle_button', label='N')
+            self.interface.configure('toggle_button', label=icons.EYE_OFF)
             self.interface.configure('toggle_button_tooltip', default_value='show brawlhalla window')
         else:
             self.process.show()
             logger.info('brawlhalla window shown')
             self.interface.update_status('brawlhalla window shown')
-            self.interface.configure('toggle_button', label='O')
+            self.interface.configure('toggle_button', label=icons.EYE)
             self.interface.configure('toggle_button_tooltip', default_value='hide brawlhalla window')
 
     # launch brawlhalla button
@@ -147,7 +148,7 @@ class MainCallbacks:
         self.launch_count = 0
         text = 'stop brawlhalla' if self.process.running() else 'start brawlhalla'
         self.interface.update_status('inactive')
-        self.interface.configure('launch_button', label='\\')
+        self.interface.configure('launch_button', label=icons.POWER)
         self.interface.configure('launch_button_tooltip', default_value=text)
 
     def launch_button(self):
@@ -157,13 +158,13 @@ class MainCallbacks:
             if self.launch_count == 1:
                 logger.info('brawlhalla already running, prompt to close')
                 self.interface.update_status('already running! (close?)')
-                self.interface.configure('launch_button', label='T')
+                self.interface.configure('launch_button', label=icons.POWER_OFF)
                 self.interface.configure('launch_button_tooltip', default_value='click again to stop')
                 self.launch_timer.start()
             elif self.launch_count == 2:
                 logger.info('terminating brawlhalla')
                 self.interface.update_status('terminated brawlhalla')
-                self.interface.configure('launch_button', label='\\')
+                self.interface.configure('launch_button', label=icons.POWER)
                 self.interface.configure('launch_button_tooltip', default_value='start brawlhalla')
                 self.process.close()
                 self.launch_count = 0

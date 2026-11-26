@@ -1,5 +1,6 @@
 import dearpygui.dearpygui as dpg
 import webbrowser
+from .. import icons
 from ..widgets import ToggleSwitch, TextSlider, Separator
 
 class BaseView:
@@ -53,7 +54,7 @@ class BaseView:
             **kwargs
         )
 
-    def hyperlink(self, text, address, icon='(', color=(100, 149, 238)):
+    def hyperlink(self, text, address, icon=icons.LINK, color=(255, 138, 61)):
         with dpg.group(horizontal=True):
             dpg.add_text(icon, color=color)
             dpg.bind_item_font(dpg.last_item(), self.icon_font)

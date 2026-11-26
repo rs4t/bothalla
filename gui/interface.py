@@ -1,4 +1,5 @@
 import dearpygui.dearpygui as dpg
+from . import icons
 
 class Interface:
 
@@ -44,10 +45,10 @@ class Interface:
     # specific tags i forgot why i did ts </3
     def run_button_update(self, state: bool):
         if state:
-            self.configure('run_button', label='ä')
+            self.configure('run_button', label=icons.SQUARE)
             self.configure('run_button_tooltip', default_value='stop')
         else:
-            self.configure('run_button', label='â')
+            self.configure('run_button', label=icons.PLAY)
             self.configure('run_button_tooltip', default_value='start')
 
     def update_status(self, text):

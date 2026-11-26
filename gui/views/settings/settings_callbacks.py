@@ -243,8 +243,7 @@ class SettingsCallbacks:
         logger.info('mini_lobby_setup_start pressed')
         self.hwnd = self.process.get_hwnd()
         if self.hwnd:
-            self.interface.configure('run_button', label='ä')
-            self.interface.configure('run_button_tooltip', default_value='stop')
+            self.interface.run_button_update(True)
             self.farmer.start(0, ['lobby_setup_gamerule', 'lobby_setup_exit', 'stop_farmer'])
         else:
             logger.warning('brawlhalla window not found')
@@ -253,8 +252,7 @@ class SettingsCallbacks:
         logger.info('full_lobby_setup_start pressed')
         self.hwnd = self.process.get_hwnd()
         if self.hwnd:
-            self.interface.configure('run_button', label='ä')
-            self.interface.configure('run_button_tooltip', default_value='stop')
+            self.interface.run_button_update(True)
             self.farmer.start(0, ['lobby_setup_gamerule', 'lobby_setup_lobby', 'lobby_setup_exit', 'lobby_setup_party', 'stop_farmer'])
         else:
             logger.warning('brawlhalla window not found')
