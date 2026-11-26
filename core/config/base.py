@@ -3,7 +3,6 @@ import sys
 import configparser
 import copy
 import ast
-import dearpygui.dearpygui as dpg
 from pathlib import Path
 
 import logging
@@ -95,20 +94,12 @@ class Base:
         return value
 
     def save_all(self):
-        """save all configs to file by pulling values from DPG tags"""
+        """save all configs to file (the ui writes values into self.data as they change)"""
         try:
-            for section, options in self.defaults.items():
-                for key in options.keys():
-                    if dpg.does_item_exist(key):
-                        value = dpg.get_value(key)
-                        if value is not None:
-                            self.set(section, key, value)
             self.save()
             logger.info(f'saved configuration to {self.filepath.name}')
         except Exception as e:
             logger.error(f'failed to save_all: {e}')
-
-
 
     # unused for now, i might switch to this later idk tho
 

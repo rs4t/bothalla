@@ -1,4 +1,4 @@
-from gui.session import XP_CAP, SessionClock, cap_eta_s, cap_fraction, format_hms, format_short, rates
+from ui.session import XP_CAP, SessionClock, cap_eta_s, cap_fraction, format_hms, format_short, rates
 
 
 def test_cap_matches_core():

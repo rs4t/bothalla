@@ -185,3 +185,4 @@ main.exe
 logs
 data
 .superpowers/
+.playwright-mcp/
