@@ -10,20 +10,20 @@ class SettingsView(BaseView):
             # button tabs
             with dpg.group(horizontal=True, show=True):
                 # back button
-                dpg.add_button(label=icons.BACK, width=20, height=20, callback=self.callbacks.show_main_group)
+                dpg.add_button(label=icons.BACK, width=26, height=26, callback=self.callbacks.show_main_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
                 self.hover_fade(dpg.last_item())
                 # tab buttons
-                with dpg.child_window(width=204, height=20, always_use_window_padding=True):
+                with dpg.child_window(width=236, height=26, always_use_window_padding=True):
                     dpg.bind_item_theme(dpg.last_item(), '__groupBackgroundTheme1')
                     with dpg.group(horizontal=True):
-                        dpg.add_button(label='loop', tag='settings_tab_loop_button', width=44, height=16, callback=self.callbacks.settings_tab_button)
+                        dpg.add_button(label='loop', tag='settings_tab_loop_button', width=54, height=22, callback=self.callbacks.settings_tab_button)
                         dpg.bind_item_theme(dpg.last_item(), '__activeButtonTheme')
-                        dpg.add_button(label='input', tag='settings_tab_input_button', width=44, height=16, callback=self.callbacks.settings_tab_button)
-                        dpg.add_button(label='sound', tag='settings_tab_sound_button', width=44, height=16, callback=self.callbacks.settings_tab_button)
-                        dpg.add_button(label='other', tag='settings_tab_other_button', width=44, height=16, callback=self.callbacks.settings_tab_button)
+                        dpg.add_button(label='input', tag='settings_tab_input_button', width=54, height=22, callback=self.callbacks.settings_tab_button)
+                        dpg.add_button(label='sound', tag='settings_tab_sound_button', width=54, height=22, callback=self.callbacks.settings_tab_button)
+                        dpg.add_button(label='other', tag='settings_tab_other_button', width=54, height=22, callback=self.callbacks.settings_tab_button)
                 # help button
-                dpg.add_button(label=icons.HELP, width=20, height=20, callback=self.callbacks.show_help_group)
+                dpg.add_button(label=icons.HELP, width=26, height=26, callback=self.callbacks.show_help_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
                 self.hover_fade(dpg.last_item())
             dpg.add_spacer()
@@ -54,7 +54,7 @@ class SettingsView(BaseView):
                 dpg.add_spacer()
                 self.add_slider_text(
                     tag='early_dc_thresh',
-                    width=260, height=20,
+                    width=300, height=20,
                     min_value=0, max_value=99,
                     default_value=int(self.config.settings.get('network', 'early_dc_thresh')),
                     callback=self.callbacks.update_threshold_tooltip,
@@ -68,7 +68,7 @@ class SettingsView(BaseView):
                 dpg.add_spacer()
                 self.add_slider_text(
                     tag='retry_amount',
-                    width=260, height=20,
+                    width=300, height=20,
                     min_value=0, max_value=10,
                     default_value=int(self.config.settings.get('network', 'retry_amount')),
                     user_data=('retry amount: ',' time')
@@ -80,7 +80,7 @@ class SettingsView(BaseView):
                 dpg.add_spacer()
                 self.add_slider_text(
                     tag='retry_delay',
-                    width=260, height=20,
+                    width=300, height=20,
                     min_value=1, max_value=15,
                     default_value=int(self.config.settings.get('network', 'retry_delay')),
                     user_data=('retry delay: ',' second')
@@ -105,7 +105,7 @@ class SettingsView(BaseView):
                     dpg.add_spacer()
                     self.add_slider_text(
                         tag='queue_delay',
-                        width=260, height=20,
+                        width=300, height=20,
                         min_value=0, max_value=300,
                         default_value=int(self.config.settings.get('network', 'queue_delay')),
                         user_data=('max queue time: ',' second')
@@ -117,14 +117,14 @@ class SettingsView(BaseView):
             self.add_separator()
 
             dpg.add_spacer()
-            dpg.add_button(label='starting / restarting', width=260)
+            dpg.add_button(label='starting / restarting', width=300)
             dpg.bind_item_theme(dpg.last_item(), '__centerTitleTheme')
 
             # spam through lobby
             dpg.add_spacer()
             self.add_slider_text(
                 tag='game_start_spam',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=5, max_value=30,
                 default_value=int(self.config.settings.get('timings', 'game_start_spam')),
                 user_data=('before match spam: ',' time')
@@ -136,7 +136,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='game_load_delay',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=5, max_value=30,
                 default_value=int(self.config.settings.get('timings', 'game_load_delay')),
                 user_data=('match loading wait: ',' second')
@@ -148,7 +148,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='game_restart_delay',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=0, max_value=25,
                 default_value=int(self.config.settings.get('timings', 'game_restart_delay')),
                 user_data=('after match wait: ',' second')
@@ -161,7 +161,7 @@ class SettingsView(BaseView):
             self.add_separator()
 
             dpg.add_spacer()
-            dpg.add_button(label='disconnect / reconnect', width=260)
+            dpg.add_button(label='disconnect / reconnect', width=300)
             dpg.bind_item_theme(dpg.last_item(), '__centerTitleTheme')
 
             # hold to pause
@@ -178,7 +178,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='disconnect_delay',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=100, max_value=1000,
                 default_value=int(self.config.settings.get('timings', 'disconnect_delay')),
                 user_data=('disconnect menu delay: ',' ms', ' ms')
@@ -190,7 +190,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='reconnect_delay',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=0, max_value=25,
                 default_value=int(self.config.settings.get('timings', 'reconnect_delay')),
                 user_data=('reconnect delay: ',' second'))
@@ -201,7 +201,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='reconnect_amount',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=1, max_value=5,
                 default_value=int(self.config.settings.get('timings', 'reconnect_amount')),
                 user_data=('reconnect press: ',' time'))
@@ -224,18 +224,18 @@ class SettingsView(BaseView):
             with dpg.group(horizontal=True):
 
                 # spacer
-                dpg.add_button(label='', width=13, height=26)
+                dpg.add_button(label='', width=1, height=26)
                 dpg.bind_item_theme(dpg.last_item(), '__blankButtonTheme')
-                dpg.add_button(label='', width=26, height=26)
+                dpg.add_button(label='', width=40, height=26)
                 dpg.bind_item_theme(dpg.last_item(), '__blankButtonTheme')
 
                 # up hotkey button
-                dpg.add_button(label=self.config.settings.get('input', 'key_up'), tag='key_up_button', width=26, height=26, callback=self.callbacks.hotkey_button, user_data='key_up')
+                dpg.add_button(label=self.config.settings.get('input', 'key_up'), tag='key_up_button', width=40, height=26, callback=self.callbacks.hotkey_button, user_data='key_up')
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('change up key', tag='key_up_tooltip_text')
 
                 # menu key select
-                dpg.add_button(label='', width=47, height=26)
+                dpg.add_button(label='', width=63, height=26)
                 dpg.bind_item_theme(dpg.last_item(), '__blankButtonTheme')
                 with dpg.table(header_row=False, policy=dpg.mvTable_SizingFixedFit, borders_innerH=False, borders_outerH=False, borders_innerV=False, borders_outerV=False, row_background=False, height=26):
                     dpg.bind_item_theme(dpg.last_item(), '__layoutTableTheme')
@@ -244,13 +244,13 @@ class SettingsView(BaseView):
                     with dpg.table_row():
                         with dpg.group():
                             self.add_separator(width=0, height=2)
-                            dpg.add_button(label='esc', tag='key_menu_esc_button', width=37, height=22, callback=self.callbacks.menu_key_button)
+                            dpg.add_button(label='esc', tag='key_menu_esc_button', width=56, height=22, callback=self.callbacks.menu_key_button)
                             with dpg.tooltip(dpg.last_item()):
                                 dpg.add_text('use esc key to open menu')
                         self.add_separator(width=4, height=26, rounding=10)
                         with dpg.group():
                             self.add_separator(width=0, height=2)
-                            dpg.add_button(label='enter', tag='key_menu_enter_button', width=37, height=22, callback=self.callbacks.menu_key_button)
+                            dpg.add_button(label='enter', tag='key_menu_enter_button', width=56, height=22, callback=self.callbacks.menu_key_button)
                             with dpg.tooltip(dpg.last_item()):
                                 dpg.add_text('use enter key to open menu')
                     if self.config.settings.get('input', 'key_menu') == 'esc':
@@ -263,37 +263,37 @@ class SettingsView(BaseView):
             with dpg.group(horizontal=True):
 
                 # spacer
-                dpg.add_button(label='', width=13, height=26)
+                dpg.add_button(label='', width=1, height=26)
                 dpg.bind_item_theme(dpg.last_item(), '__blankButtonTheme')
 
                 # left hotkey button
-                dpg.add_button(label=self.config.settings.get('input', 'key_left'), tag='key_left_button', width=26, height=26, callback=self.callbacks.hotkey_button, user_data='key_left')
+                dpg.add_button(label=self.config.settings.get('input', 'key_left'), tag='key_left_button', width=40, height=26, callback=self.callbacks.hotkey_button, user_data='key_left')
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('change left key', tag='key_left_tooltip_text')
 
                 # down hotkey button
-                dpg.add_button(label=self.config.settings.get('input', 'key_down'), tag='key_down_button', width=26, height=26, callback=self.callbacks.hotkey_button, user_data='key_down')
+                dpg.add_button(label=self.config.settings.get('input', 'key_down'), tag='key_down_button', width=40, height=26, callback=self.callbacks.hotkey_button, user_data='key_down')
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('change down key', tag='key_down_tooltip_text')
 
                 # down hotkey button
-                dpg.add_button(label=self.config.settings.get('input', 'key_right'), tag='key_right_button', width=26, height=26, callback=self.callbacks.hotkey_button, user_data='key_right')
+                dpg.add_button(label=self.config.settings.get('input', 'key_right'), tag='key_right_button', width=40, height=26, callback=self.callbacks.hotkey_button, user_data='key_right')
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('change right key', tag='key_right_tooltip_text')
 
                 # down hotkey button
-                dpg.add_spacer(width=13)
-                dpg.add_button(label=self.config.settings.get('input', 'key_throw'), tag='key_throw_button', width=26, height=26, callback=self.callbacks.hotkey_button, user_data='key_throw')
+                dpg.add_spacer(width=17)
+                dpg.add_button(label=self.config.settings.get('input', 'key_throw'), tag='key_throw_button', width=40, height=26, callback=self.callbacks.hotkey_button, user_data='key_throw')
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('change throw weapon key', tag='key_throw_tooltip_text')
 
                 # down hotkey button
-                dpg.add_button(label=self.config.settings.get('input', 'key_light'), tag='key_light_button', width=26, height=26, callback=self.callbacks.hotkey_button, user_data='key_light')
+                dpg.add_button(label=self.config.settings.get('input', 'key_light'), tag='key_light_button', width=40, height=26, callback=self.callbacks.hotkey_button, user_data='key_light')
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('change light attack key', tag='key_light_tooltip_text')
 
                 # down hotkey button
-                dpg.add_button(label=self.config.settings.get('input', 'key_heavy'), tag='key_heavy_button', width=26, height=26, callback=self.callbacks.hotkey_button, user_data='key_heavy')
+                dpg.add_button(label=self.config.settings.get('input', 'key_heavy'), tag='key_heavy_button', width=40, height=26, callback=self.callbacks.hotkey_button, user_data='key_heavy')
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('change heavy attack key', tag='key_heavy_tooltip_text')
 
@@ -322,7 +322,7 @@ class SettingsView(BaseView):
             with dpg.group(horizontal=True):
                 self.add_slider_text(
                     tag='keypress_hold',
-                    width=126, height=20,
+                    width=147, height=20,
                     min_value=0, max_value=200,
                     default_value=int(self.config.settings.get('input', 'keypress_hold')),
                     user_data=('hold ', ' ms', ' ms')
@@ -331,7 +331,7 @@ class SettingsView(BaseView):
                     dpg.add_text('average hold duration of the key', wrap=190)
                 self.add_slider_text(
                     tag='keypress_delay',
-                    width=126, height=20,
+                    width=147, height=20,
                     min_value=50, max_value=300,
                     default_value=int(self.config.settings.get('input', 'keypress_delay')),
                     user_data=('delay ',' ms',' ms')
@@ -346,7 +346,7 @@ class SettingsView(BaseView):
                 ts = self.add_toggle(
                     tag='timer_sound',
                     label='timer sound',
-                    width=204,
+                    width=244,
                     default_value=bool(self.config.settings.get('sound', 'timer_sound'))
                 )
                 with dpg.tooltip(ts.id):
@@ -368,7 +368,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='beep_frequency',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=100, max_value=2000,
                 default_value=int(self.config.settings.get('sound', 'beep_frequency')),
                 user_data=('frequency: ', ' hz', ' hz')
@@ -376,7 +376,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='beep_duration',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=10, max_value=1000,
                 default_value=int(self.config.settings.get('sound', 'beep_duration')),
                 user_data=('duration: ', ' ms', ' ms')
@@ -409,7 +409,7 @@ class SettingsView(BaseView):
             dpg.add_spacer()
             self.add_slider_text(
                 tag='exp_multiplier',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=1, max_value=3,
                 default_value=int(self.config.settings.get('other', 'exp_multiplier')),
                 user_data=('exp multiplier: ', 'x', 'x'),
@@ -443,7 +443,7 @@ class SettingsView(BaseView):
                 dpg.add_spacer(height=0, tag='rate_limit_wait_time_spacer', show=False)
                 self.add_slider_text(
                     tag='rate_limit_wait_time',
-                    width=260, height=20,
+                    width=300, height=20,
                     min_value=30, max_value=60,
                     default_value=int(self.config.settings.get('other', 'rate_limit_wait_time')),
                     user_data=('wait ', ' minute'),
@@ -467,7 +467,7 @@ class SettingsView(BaseView):
             dpg.add_spacer(height=0, tag='max_games_spacer')
             self.add_slider_text(
                 tag='max_games_amount',
-                width=260, height=20,
+                width=300, height=20,
                 min_value=1, max_value=99,
                 default_value=int(self.config.settings.get('other', 'max_games_amount')),
                 user_data=('stop after: ', ' game'),

@@ -27,62 +27,12 @@ class SettingsCallbacks:
         self.timing_count = 0
         self.hwnd = None
 
-        self._tab_heights = {
-            'settings_loop_group': 375,
-            'settings_input_group': 198,
-            'settings_sound_group': 170,
-            'settings_other_group': 269,
-        }
-
-        self._item_heights = {
-            'network_mode_group': {
-                True: 109,
-                False: 0,
-            },
-            'online_mode_group': {
-                True: 28,
-                False: 0,
-            },
-            'rate_limit_wait_group': {
-                True: 28,
-                False: 0,
-            },
-            'rate_limit_wait_time': {
-                True: 28,
-                False: 0,
-            },
-            'max_games_amount': {
-                True: 28,
-                False: 0,
-            },
-        }
-
-        self._last_visible_items = {}
 
     # ui settings tab buttons
     # ----------------------------------------------
 
-    def _is_visible(self, tag):
-        if not dpg.does_item_exist(tag):
-            return False
-        if not dpg.is_item_shown(tag):
-            return False
-        parent = dpg.get_item_parent(tag)
-        if parent and dpg.does_item_exist(parent):
-            return self._is_visible(parent)
-        return True
-
     def _recalc_settings_height(self):
-        base_height = self._tab_heights.get(self.gui.last_settings_tab_group, 484)
-        height_deltas = 0
-        for tag, heights in self._item_heights.items():
-            if self._is_visible(tag):
-                height_deltas += heights.get(True, 0)
-            else:
-                height_deltas += heights.get(False, 0)
-        new_height = base_height + height_deltas
-        self.interface.set_viewport_height(new_height)
-        self.gui.last_settings_tab_height = new_height
+        self.gui.fit_height('settings_group')
 
     def settings_tab_button(self, sender, app_data, user_data):
         tabs = {

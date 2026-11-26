@@ -7,7 +7,8 @@ from .views.help import HelpCallbacks
 from core.input import KeyListener
 from .anim import Animator
 
-MAIN_SIZE = (340, 218)
+MAIN_SIZE = (340, 218)  # starting size; height then follows the page content
+WINDOW_PAD = 12  # matches mvStyleVar_WindowPadding in themes.py
 
 class MainGUI:
     def __init__(self, config, process, interface, keyseq, farmer, update):
@@ -20,6 +21,7 @@ class MainGUI:
         self.listener = KeyListener()
         self.animator = Animator()
         self.frame_hooks = []  # callables(now), run every frame on the main thread
+        self._fit = None
 
         dpg.create_context()
         create_themes(config)
@@ -44,10 +46,10 @@ class MainGUI:
         self.settings_view = SettingsView(config, interface, self.settings_callbacks, fonts, gui=self)
         self.help_view = HelpView(config, interface, self.help_callbacks, fonts, gui=self)
 
-        self.last_settings_tab_height = 375 # default fallback
         self.last_settings_tab_group = 'settings_loop_group'
 
         self._create_widgets()
+        self.fit_height('main_group')
 
     def tick(self, now):
         self.animator.tick(now)
@@ -61,24 +63,51 @@ class MainGUI:
             self.main_view.build()
             self.settings_view.build()
             self.help_view.build()
+        self._page_alpha = {}
+        for page in self.PAGES:
+            with dpg.theme() as theme:
+                with dpg.theme_component(dpg.mvAll):
+                    self._page_alpha[page] = dpg.add_theme_style(dpg.mvStyleVar_Alpha, 1.0, category=dpg.mvThemeCat_Core)
+            dpg.bind_item_theme(page, theme)
+        self.frame_hooks.append(self._fit_hook)
 
     # nav callbacks
     # ----------------------------------------------
 
+    PAGES = ('main_group', 'settings_group', 'help_group')
+
+    def _show_page(self, page):
+        for tag in self.PAGES:
+            (self.interface.show if tag == page else self.interface.hide)(tag)
+        # fade the new page in from transparent
+        alpha = self._page_alpha[page]
+        dpg.set_value(alpha, [0.0])
+        self.animator.animate(f'page-{page}', 0.0, 1.0, 0.18, lambda v: dpg.set_value(alpha, [v]))
+        self.fit_height(page)
+
     def _show_main_group(self, sender=None, app_data=None, user_data=None):
-        self.interface.show('main_group')
-        self.interface.hide('settings_group')
-        self.interface.hide('help_group')
-        self.interface.set_viewport_height(MAIN_SIZE[1])
+        self._show_page('main_group')
 
     def _show_settings_group(self, sender=None, app_data=None, user_data=None):
-        self.interface.hide('main_group')
-        self.interface.show('settings_group')
-        self.interface.hide('help_group')
-        self.settings_callbacks._recalc_settings_height()
+        self._show_page('settings_group')
 
     def _show_help_group(self, sender=None, app_data=None, user_data=None):
-        self.interface.hide('main_group')
-        self.interface.hide('settings_group')
-        self.interface.show('help_group')
-        self.interface.set_viewport_height(MAIN_SIZE[1])
+        self._show_page('help_group')
+
+    # window height follows the shown page's real size (measured after it renders)
+    # ----------------------------------------------
+
+    def fit_height(self, page):
+        self._fit = {'page': page, 'frames': 2}
+
+    def _fit_hook(self, now):
+        if not self._fit:
+            return
+        self._fit['frames'] -= 1
+        if self._fit['frames'] > 0:
+            return
+        content = dpg.get_item_rect_size(self._fit['page'])[1]
+        frame = dpg.get_viewport_height() - dpg.get_viewport_client_height()  # title bar + borders
+        self._fit = None
+        if content > 0:
+            self.interface.set_viewport_height(int(content + 2 * WINDOW_PAD + frame))

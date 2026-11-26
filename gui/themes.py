@@ -46,7 +46,7 @@ def create_themes(config):
 
             # sliders
             dpg.add_theme_style(dpg.mvStyleVar_GrabRounding, 3.0)
-            dpg.add_theme_style(dpg.mvStyleVar_GrabMinSize, 15.0)
+            dpg.add_theme_style(dpg.mvStyleVar_GrabMinSize, 4.0)  # thin accent line instead of a block over the text
             dpg.add_theme_color(dpg.mvThemeCol_SliderGrab, c('active'))
             dpg.add_theme_color(dpg.mvThemeCol_SliderGrabActive, c('bg_secondary'))
 
@@ -81,13 +81,6 @@ def create_themes(config):
             dpg.add_theme_color(dpg.mvThemeCol_ButtonActive, c('transparent'))
             dpg.add_theme_color(dpg.mvThemeCol_ButtonHovered, c('transparent'))
             dpg.add_theme_color(dpg.mvThemeCol_Text, c('active'))
-
-    with dpg.theme(tag='__statusTextTheme'):
-        with dpg.theme_component(dpg.mvButton):
-            dpg.add_theme_color(dpg.mvThemeCol_Button, c('bg_secondary'))
-            dpg.add_theme_color(dpg.mvThemeCol_ButtonHovered, c('bg_secondary'))
-            dpg.add_theme_color(dpg.mvThemeCol_ButtonActive, c('bg_secondary'))
-            dpg.add_theme_color(dpg.mvThemeCol_Text, c('text_secondary_disabled'))
 
     with dpg.theme(tag='__gameTextTheme'):
         with dpg.theme_component(dpg.mvButton):

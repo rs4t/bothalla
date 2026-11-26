@@ -14,7 +14,7 @@ class BaseView:
         self.bold_font = fonts[2]
         self.big_font = fonts[3]
 
-    def add_separator(self, width=260, height=4, rounding=1.0):
+    def add_separator(self, width=300, height=4, rounding=1.0):
         return Separator(
             width=width,
             height=height,
@@ -22,7 +22,7 @@ class BaseView:
             config=self.config
         )
 
-    def add_toggle(self, label:str='', tag=None, default_value:bool=False, width:int=260, height:int=20, rounding:float=0.4, callback=None, user_data=None):
+    def add_toggle(self, label:str='', tag=None, default_value:bool=False, width:int=300, height:int=20, rounding:float=0.4, callback=None, user_data=None):
         switch = ToggleSwitch(
             label=label,
             tag=tag,
