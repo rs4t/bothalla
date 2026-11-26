@@ -55,4 +55,5 @@ class Interface:
     def update_status(self, text):
         # may run on the farmer thread: only store + set label, never animate here
         self.status_text = text
-        dpg.configure_item('farm_status', label=text)
+        if dpg.does_item_exist('farm_status'):
+            dpg.set_value('farm_status', text)

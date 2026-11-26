@@ -7,6 +7,8 @@ from .views.help import HelpCallbacks
 from core.input import KeyListener
 from .anim import Animator
 
+MAIN_SIZE = (340, 218)
+
 class MainGUI:
     def __init__(self, config, process, interface, keyseq, farmer, update):
         self.config = config
@@ -67,7 +69,7 @@ class MainGUI:
         self.interface.show('main_group')
         self.interface.hide('settings_group')
         self.interface.hide('help_group')
-        self.interface.set_viewport_height(170)
+        self.interface.set_viewport_height(MAIN_SIZE[1])
 
     def _show_settings_group(self, sender=None, app_data=None, user_data=None):
         self.interface.hide('main_group')
@@ -79,4 +81,4 @@ class MainGUI:
         self.interface.hide('main_group')
         self.interface.hide('settings_group')
         self.interface.show('help_group')
-        self.interface.set_viewport_height(170)
+        self.interface.set_viewport_height(MAIN_SIZE[1])

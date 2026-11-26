@@ -35,6 +35,7 @@ def test_every_state_has_a_color():
 def test_update_status_from_thread_does_not_touch_animator(monkeypatch):
     import gui.interface as gi
     monkeypatch.setattr(gi.dpg, 'configure_item', lambda *a, **k: None)
+    monkeypatch.setattr(gi.dpg, 'does_item_exist', lambda *a, **k: False)  # no dpg context in this test
     interface = gi.Interface()
     interface.animator = MagicMock()
     t = threading.Thread(target=interface.update_status, args=('try disconnect (1/3)',))

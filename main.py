@@ -9,7 +9,7 @@ from core.update import Update
 from core.network import Network
 from core.process import Process
 from core.logger import setup_logger
-from gui.gui import MainGUI
+from gui.gui import MainGUI, MAIN_SIZE
 from gui.interface import Interface
 
 # stop farmer, release all keys, show window if hidden
@@ -36,8 +36,8 @@ if __name__ == '__main__' and get_platform():
     gui = MainGUI(config, process, interface, keyseq, farmer, update)
     dpg.create_viewport(
         title=f'bothalla v{config.version}',
-        min_width=292, width=292,
-        min_height=170, height=170,
+        min_width=MAIN_SIZE[0], width=MAIN_SIZE[0],
+        min_height=170, height=MAIN_SIZE[1],
         small_icon=str(config.icon),
         large_icon=str(config.icon)
     )
