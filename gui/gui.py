@@ -38,9 +38,9 @@ class MainGUI:
 
         # setup pages
         fonts = (self.main_font, self.icon_font, self.bold_font, self.big_font)
-        self.main_view = MainView(config, interface, self.main_callbacks, fonts)
-        self.settings_view = SettingsView(config, interface, self.settings_callbacks, fonts)
-        self.help_view = HelpView(config, interface, self.help_callbacks, fonts)
+        self.main_view = MainView(config, interface, self.main_callbacks, fonts, gui=self)
+        self.settings_view = SettingsView(config, interface, self.settings_callbacks, fonts, gui=self)
+        self.help_view = HelpView(config, interface, self.help_callbacks, fonts, gui=self)
 
         self.last_settings_tab_height = 375 # default fallback
         self.last_settings_tab_group = 'settings_loop_group'

@@ -4,7 +4,9 @@ from .. import icons
 from ..widgets import ToggleSwitch, TextSlider, Separator
 
 class BaseView:
-    def __init__(self, config, interface, callbacks, fonts):
+    def __init__(self, config, interface, callbacks, fonts, gui=None):
+        self.gui = gui
+        self.animator = gui.animator if gui else None
         self.config = config
         self.interface = interface
         self.callbacks = callbacks
@@ -30,9 +32,37 @@ class BaseView:
             rounding=rounding,
             callback=callback,
             user_data=user_data,
-            config=self.config
+            config=self.config,
+            animator=self.animator
         )
         return switch
+
+    def hover_fade(self, item, base=None, hover=None, duration=0.15):
+        """give a button its own theme whose background eases between base and hover colors"""
+        base = list(base or self.config.theme.get_col('colors', 'bg_secondary'))
+        hover = list(hover or self.config.theme.get_col('colors', 'hover_extra'))
+        with dpg.theme() as theme:
+            with dpg.theme_component(dpg.mvButton):
+                cols = [dpg.add_theme_color(c, base) for c in (dpg.mvThemeCol_Button, dpg.mvThemeCol_ButtonHovered)]
+                dpg.add_theme_color(dpg.mvThemeCol_ButtonActive, self.config.theme.get_col('colors', 'active'))
+        dpg.bind_item_theme(item, theme)
+        if not self.gui:
+            return theme
+        state = {'hovered': False, 'color': base}
+
+        def set_color(color):
+            state['color'] = color
+            for c in cols:
+                dpg.set_value(c, color)
+
+        def hook(now):
+            hovered = dpg.is_item_hovered(item)
+            if hovered != state['hovered']:
+                state['hovered'] = hovered
+                self.animator.animate(f'hover-{item}', state['color'], hover if hovered else base, duration, set_color)
+
+        self.gui.frame_hooks.append(hook)
+        return theme
 
     def add_slider_text(self, tag, default_value, user_data, callback=None, **kwargs):
         if isinstance(user_data[-1], list):

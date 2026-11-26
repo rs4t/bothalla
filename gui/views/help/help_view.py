@@ -10,6 +10,7 @@ class HelpView(BaseView):
                 # back button
                 dpg.add_button(label=icons.BACK, callback=self.callbacks.show_settings_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                self.hover_fade(dpg.last_item())
 
             with dpg.collapsing_header(label='instructions', bullet=True):
                 dpg.add_text('1. make a custom game room', indent=8)

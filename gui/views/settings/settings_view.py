@@ -12,6 +12,7 @@ class SettingsView(BaseView):
                 # back button
                 dpg.add_button(label=icons.BACK, width=20, height=20, callback=self.callbacks.show_main_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                self.hover_fade(dpg.last_item())
                 # tab buttons
                 with dpg.child_window(width=204, height=20, always_use_window_padding=True):
                     dpg.bind_item_theme(dpg.last_item(), '__groupBackgroundTheme1')
@@ -24,6 +25,7 @@ class SettingsView(BaseView):
                 # help button
                 dpg.add_button(label=icons.HELP, width=20, height=20, callback=self.callbacks.show_help_group)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                self.hover_fade(dpg.last_item())
             dpg.add_spacer()
 
             # setup settings pages
@@ -209,6 +211,7 @@ class SettingsView(BaseView):
         with dpg.group(horizontal=True, show=False):
             dpg.add_button(label=icons.RESET, callback=self.callbacks.reset_general)
             dpg.bind_item_font(dpg.last_item(), self.icon_font)
+            self.hover_fade(dpg.last_item())
             with dpg.tooltip(dpg.last_item()):
                 dpg.add_text('reset all general settings', tag='reset_general_button_tooltip')
             dpg.add_text('are you sure?', wrap=260, show=False, tag='reset_general_button_text')
@@ -350,10 +353,12 @@ class SettingsView(BaseView):
                     dpg.add_text('plays a sound after the timer ends', wrap=190)
                 dpg.add_button(label=icons.VOLUME, callback=self.callbacks.beep_sound)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                self.hover_fade(dpg.last_item())
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('boop')
                 dpg.add_button(label=icons.RESET, callback=self.callbacks.beep_reset)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                self.hover_fade(dpg.last_item())
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('reset')
 

@@ -2,13 +2,15 @@ import dearpygui.dearpygui as dpg
 from typing import Any, Optional
 
 class ToggleSwitch:
-    def __init__(self, label:str='', tag=None, default_value:bool=False, width:int=200, height:int=20, rounding:float=1.0, callback=None, user_data=None, config: Optional[Any]=None):
+    def __init__(self, label:str='', tag=None, default_value:bool=False, width:int=200, height:int=20, rounding:float=1.0, callback=None, user_data=None, config: Optional[Any]=None, animator=None):
         self.label = str(label)
         self.callback = callback
         self.user_data = user_data
         self.width= int(width)
         self.height = int(height)
         self._centered = False
+        self.animator = animator
+        self._shown = None  # (state, hovered) currently displayed
 
         # colors
         if config is not None:
@@ -140,10 +142,36 @@ class ToggleSwitch:
             knob_color = self.knob_inactive_hover if is_hovered else self.knob_inactive
             knob_pos = [self.x_pos_off, self.y_pos]
 
-        # update track, knob, status bar
-        dpg.configure_item(self.bg_id, fill=bg_color)
-        dpg.configure_item(self.knob_id, fill=knob_color, pmin=knob_pos, pmax=[knob_pos[0] + self.knob_size, knob_pos[1] + self.knob_size])
-        dpg.configure_item(self.bar_id, fill=bg_color)
+        # runs every visible frame: only act when state or hover changed
+        shown = (state, is_hovered)
+        if shown == self._shown:
+            return
+        first = self._shown is None
+        self._shown = shown
+
+        if self.animator is None or first:
+            self._set_track(bg_color)
+            self._set_knob_color(knob_color)
+            self._set_knob_x(knob_pos[0])
+            return
+
+        key = f'toggle-{self.drawlist_id}'
+        self.animator.animate(key + '-x', self._knob_x, knob_pos[0], 0.18, self._set_knob_x)
+        self.animator.animate(key + '-bg', self._track, list(bg_color), 0.15, self._set_track)
+        self.animator.animate(key + '-knob', self._knob, list(knob_color), 0.15, self._set_knob_color)
+
+    def _set_track(self, color):
+        self._track = list(color)
+        dpg.configure_item(self.bg_id, fill=color)
+        dpg.configure_item(self.bar_id, fill=color)
+
+    def _set_knob_color(self, color):
+        self._knob = list(color)
+        dpg.configure_item(self.knob_id, fill=color)
+
+    def _set_knob_x(self, x):
+        self._knob_x = x
+        dpg.configure_item(self.knob_id, pmin=[x, self.y_pos], pmax=[x + self.knob_size, self.y_pos + self.knob_size])
 
     def _on_click(self, sender, app_data):
         new_val = not dpg.get_value(self.tag)

@@ -29,24 +29,28 @@ class MainView(BaseView):
                         # settings icon
                         dpg.add_button(label=icons.SETTINGS, width=36, height=28, callback=self.callbacks.show_settings_group)
                         dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                        self.hover_fade(dpg.last_item())
                         with dpg.tooltip(dpg.last_item()):
                             dpg.add_text('settings')
 
                         # the loopy icon
                         dpg.add_button(label=icons.RETRY, width=36, height=28, callback=self.callbacks.oops_button)
                         dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                        self.hover_fade(dpg.last_item())
                         with dpg.tooltip(dpg.last_item()):
                             dpg.add_text('retry dc / rc (oops)')
 
                         # the circle icon
                         dpg.add_button(label=icons.EYE, width=36, height=28, tag='toggle_button', callback=self.callbacks.toggle_button)
                         dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                        self.hover_fade(dpg.last_item())
                         with dpg.tooltip(dpg.last_item()):
                             dpg.add_text('hide brawlhalla window', tag='toggle_button_tooltip')
 
                         # the power button icon
                         dpg.add_button(label=icons.POWER, width=36, height=28, tag='launch_button', callback=self.callbacks.launch_button)
                         dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                        self.hover_fade(dpg.last_item())
                         with dpg.tooltip(dpg.last_item()):
                             dpg.add_text('start brawlhalla', tag='launch_button_tooltip')
 
@@ -75,6 +79,7 @@ class MainView(BaseView):
                 # biiig run button
                 dpg.add_button(label=icons.PLAY, tag='run_button', width=84, height=83, callback=self.callbacks.run_button)
                 dpg.bind_item_font(dpg.last_item(), self.icon_font)
+                self.hover_fade(dpg.last_item())
                 with dpg.tooltip(dpg.last_item()):
                     dpg.add_text('start', tag='run_button_tooltip')
 
