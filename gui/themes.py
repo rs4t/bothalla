@@ -4,7 +4,9 @@ def create_fonts(config):
     with dpg.font_registry():
         main = dpg.add_font(config.main_font, config.theme.get('fonts', 'main_size'))
         icon = dpg.add_font(config.icon_font, config.theme.get('fonts', 'icon_size'))
-        return main, icon
+        bold = dpg.add_font(config.bold_font, config.theme.get('fonts', 'main_size'))
+        big = dpg.add_font(config.bold_font, config.theme.get('fonts', 'big_size'))
+        return main, icon, bold, big
 
 def create_themes(config):
 
@@ -19,7 +21,7 @@ def create_themes(config):
             # window
             dpg.add_theme_style(dpg.mvStyleVar_WindowBorderSize, 0.0)
             dpg.add_theme_style(dpg.mvStyleVar_FrameBorderSize, 0.0)
-            dpg.add_theme_style(dpg.mvStyleVar_WindowPadding, 8.0,8.0)
+            dpg.add_theme_style(dpg.mvStyleVar_WindowPadding, 12.0, 12.0)
             dpg.add_theme_style(dpg.mvStyleVar_WindowRounding, 4.0)
             dpg.add_theme_color(dpg.mvThemeCol_WindowBg, c('bg_primary'))
             dpg.add_theme_color(dpg.mvThemeCol_Border, c('bg_primary'))
@@ -27,8 +29,9 @@ def create_themes(config):
             dpg.add_theme_color(dpg.mvThemeCol_TextDisabled, c('text_primary_disabled'))
 
             # components
-            dpg.add_theme_style(dpg.mvStyleVar_FramePadding, 2.0,2.0)
-            dpg.add_theme_style(dpg.mvStyleVar_FrameRounding, 4.0)
+            dpg.add_theme_style(dpg.mvStyleVar_FramePadding, 4.0, 3.0)
+            dpg.add_theme_style(dpg.mvStyleVar_FrameRounding, 6.0)
+            dpg.add_theme_style(dpg.mvStyleVar_ItemSpacing, 6.0, 6.0)
             dpg.add_theme_color(dpg.mvThemeCol_FrameBg, c('bg_secondary'))
             dpg.add_theme_color(dpg.mvThemeCol_FrameBgHovered, c('hover'))
             dpg.add_theme_color(dpg.mvThemeCol_FrameBgActive, c('active'))
@@ -52,7 +55,7 @@ def create_themes(config):
 
             # child window
             dpg.add_theme_style(dpg.mvStyleVar_ChildBorderSize, 8.0)
-            dpg.add_theme_style(dpg.mvStyleVar_ChildRounding, 4.0)
+            dpg.add_theme_style(dpg.mvStyleVar_ChildRounding, 8.0)
             dpg.add_theme_color(dpg.mvThemeCol_ChildBg, c('bg_primary'))
 
             # scrollbar
@@ -67,7 +70,7 @@ def create_themes(config):
         with dpg.theme_component(dpg.mvTooltip):
             dpg.add_theme_style(dpg.mvStyleVar_WindowPadding, 8.0,6.0)
             dpg.add_theme_style(dpg.mvStyleVar_PopupBorderSize, 0.0)
-            dpg.add_theme_style(dpg.mvStyleVar_PopupRounding, 4.0)
+            dpg.add_theme_style(dpg.mvStyleVar_PopupRounding, 6.0)
             dpg.add_theme_color(dpg.mvThemeCol_PopupBg, c('bg_quaternary'))
 
     # center text themes

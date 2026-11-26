@@ -6,28 +6,28 @@ class ThemeConfig(Base):
         'colors': {
 
             # background
-            'bg_primary': [42, 42, 45, 255],
-            'bg_secondary': [50, 50, 54, 255],
-            'bg_tertiary': [38, 38, 41, 255],
-            'bg_quaternary': [36, 36, 39, 255],
+            'bg_primary': [15, 15, 18, 255],
+            'bg_secondary': [26, 26, 31, 255],
+            'bg_tertiary': [20, 20, 24, 255],
+            'bg_quaternary': [34, 34, 40, 255],
 
             # text
-            'text_primary': [182, 185, 186, 255],
-            'text_primary_disabled': [155, 161, 168, 255],
-            'text_secondary': [250, 206, 211, 255],
-            'text_secondary_disabled': [215, 180, 184, 255],
+            'text_primary': [230, 230, 234, 255],
+            'text_primary_disabled': [138, 138, 148, 255],
+            'text_secondary': [255, 255, 255, 255],
+            'text_secondary_disabled': [160, 160, 170, 255],
 
             # widget hover
-            'hover': [56, 56, 60, 255],
-            'hover_extra': [62, 62, 68, 255],
+            'hover': [38, 38, 45, 255],
+            'hover_extra': [46, 46, 54, 255],
 
             # widget active like button click
-            'active': [255, 114, 121, 255],
-            'active_hover': [255, 120, 127, 255],
+            'active': [255, 138, 61, 255],
+            'active_hover': [255, 155, 87, 255],
 
             # hyperlinks
-            'hyper_text': [100, 149, 238, 255],
-            'hyper_hover': [29, 151, 236, 25],
+            'hyper_text': [255, 138, 61, 255],
+            'hyper_hover': [255, 138, 61, 25],
 
             # stats
             'stats_game': [7, 190, 171, 255],
@@ -38,8 +38,10 @@ class ThemeConfig(Base):
             'transparent': [0, 0, 0, 0],
         },
         'fonts': {
-            'main_file': 'cq-pixel-min.ttf', # font size is in increments of 7.5 pixels to be pixel perfect lol
+            'main_file': 'Inter-Medium.ttf',
             'main_size': 15,
+            'bold_file': 'Inter-SemiBold.ttf',
+            'big_size': 22,
             'icon_file': 'Piconic.ttf',
             'icon_size': 16,
         },

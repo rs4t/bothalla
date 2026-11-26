@@ -12,5 +12,6 @@ class Config:
 
         # resources
         self.main_font = res_dir() / str(self.theme.get('fonts', 'main_file'))
+        self.bold_font = res_dir() / str(self.theme.get('fonts', 'bold_file'))
         self.icon_font = res_dir() / str(self.theme.get('fonts', 'icon_file'))
         self.icon = res_dir() / 'prawl-app.ico'

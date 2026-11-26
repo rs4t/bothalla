@@ -18,7 +18,7 @@ class MainGUI:
 
         dpg.create_context()
         create_themes(config)
-        self.main_font, self.icon_font = create_fonts(config)
+        self.main_font, self.icon_font, self.bold_font, self.big_font = create_fonts(config)
 
         # create view callbacks
         self.main_callbacks = MainCallbacks(self)
@@ -34,7 +34,7 @@ class MainGUI:
         self.farmer.set_on_stop_callback(self.main_callbacks.on_timer_stopped)
 
         # setup pages
-        fonts = (self.main_font, self.icon_font)
+        fonts = (self.main_font, self.icon_font, self.bold_font, self.big_font)
         self.main_view = MainView(config, interface, self.main_callbacks, fonts)
         self.settings_view = SettingsView(config, interface, self.settings_callbacks, fonts)
         self.help_view = HelpView(config, interface, self.help_callbacks, fonts)

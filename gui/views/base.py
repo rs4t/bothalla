@@ -8,6 +8,8 @@ class BaseView:
         self.interface = interface
         self.callbacks = callbacks
         self.icon_font = fonts[1]
+        self.bold_font = fonts[2]
+        self.big_font = fonts[3]
 
     def add_separator(self, width=260, height=4, rounding=1.0):
         return Separator(
