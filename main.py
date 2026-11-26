@@ -1,3 +1,4 @@
+import time
 import dearpygui.dearpygui as dpg
 import pywinstyles
 import logging
@@ -55,6 +56,9 @@ if __name__ == '__main__' and get_platform():
         gui.main_callbacks.launch_button()
 
     logger.info('starup completed')
-    dpg.start_dearpygui()
+    # manual render loop so animations can tick each frame (vsync keeps it at monitor rate)
+    while dpg.is_dearpygui_running():
+        gui.tick(time.perf_counter())
+        dpg.render_dearpygui_frame()
     dpg.destroy_context()
     logger.info('bothalla closed')

@@ -5,6 +5,7 @@ from .views.main import MainCallbacks
 from .views.settings import SettingsCallbacks
 from .views.help import HelpCallbacks
 from core.input import KeyListener
+from .anim import Animator
 
 class MainGUI:
     def __init__(self, config, process, interface, keyseq, farmer, update):
@@ -15,6 +16,8 @@ class MainGUI:
         self.farmer = farmer
         self.update = update
         self.listener = KeyListener()
+        self.animator = Animator()
+        self.frame_hooks = []  # callables(now), run every frame on the main thread
 
         dpg.create_context()
         create_themes(config)
@@ -43,6 +46,11 @@ class MainGUI:
         self.last_settings_tab_group = 'settings_loop_group'
 
         self._create_widgets()
+
+    def tick(self, now):
+        self.animator.tick(now)
+        for hook in self.frame_hooks:
+            hook(now)
 
     def _create_widgets(self):
         with dpg.window(tag='main'):
