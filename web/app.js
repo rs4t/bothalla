@@ -204,10 +204,13 @@ function setRunning(on) {
 function setStatus(text, state) {
   const el = $('#status-text');
   if (text !== S.status) {
+    // animate only when the wording changes, not on every timer/countdown tick ("active (12:30)" -> "(12:29)")
+    const wording = s => String(s).replace(/\d+/g, '#');
+    const reworded = wording(text) !== wording(S.status);
     S.status = text;
     el.textContent = text;
     el.title = text;
-    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    if (reworded) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
   }
   $('#status').dataset.state = state || 'idle';
   const m = /active \((\d+):(\d+)\)/.exec(text);  // farmer: remaining match time

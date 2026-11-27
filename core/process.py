@@ -18,6 +18,7 @@ class Process:
         self._hwnd: int | None = None
         self._last_check = 0.0
         self.cache_timeout = 1.0  # seconds
+        self._muted_by_us = False
 
     def _update(self):
         if time.time() - self._last_check < self.cache_timeout:
@@ -85,12 +86,32 @@ class Process:
         if hwnd:
             win32gui.ShowWindow(hwnd, win32con.SW_SHOW)
             logger.info(f'show window | hwnd: {hwnd}')
+            if self._muted_by_us:  # never unmute a mute the user set in the volume mixer
+                self._set_muted(False)
 
     def hide(self):
         hwnd = self.get_hwnd()
         if hwnd:
             win32gui.ShowWindow(hwnd, win32con.SW_HIDE)
             logger.info(f'hide window | hwnd: {hwnd}')
+            self._set_muted(True)
+
+    def _set_muted(self, muted):
+        """mute/unmute only the game's audio session (windows volume mixer). never raises."""
+        pid = self.get_pid()
+        if not pid:
+            return
+        try:
+            import comtypes
+            comtypes.CoInitialize()  # hide/show run on ui worker threads, which need com
+            from pycaw.pycaw import AudioUtilities
+            for session in AudioUtilities.GetAllSessions():
+                if session.Process and session.Process.pid == pid:
+                    session.SimpleAudioVolume.SetMute(int(muted), None)
+            self._muted_by_us = muted
+            logger.info(f'{"muted" if muted else "unmuted"} brawlhalla | pid: {pid}')
+        except Exception as e:
+            logger.warning(f'could not {"mute" if muted else "unmute"} brawlhalla: {e}')
 
     def visible(self):
         hwnd = self.get_hwnd()
