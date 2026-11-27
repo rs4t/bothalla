@@ -48,7 +48,8 @@ def get_definitions(interface):
             ],
             'spam_menu_net': [
                 ('status', 'spamming, waiting for connection...'),
-                ('retry_net', {'mode': 'connect', 'attempts': C_START_SPAM}, [
+                # grace: results screens with many players take longer than the spam to reach the next match
+                ('retry_net', {'mode': 'connect', 'attempts': C_START_SPAM, 'grace': W_GAMELOAD * 1000}, [
                     ('press', K_LIGHT),
                 ]),
                 ('countdown', W_GAMELOAD, 'stabilizing connection {}s...')

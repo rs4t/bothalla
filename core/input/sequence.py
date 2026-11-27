@@ -135,6 +135,13 @@ class KeySequence:
                 # do sub steps
                 for step in sub_steps:
                     self._execute_step(step)
+
+            # the last attempt can still work: the game needs a moment to connect after the final press.
+            # wait up to `grace` ms (returns early once the state is reached), then check one last time
+            self._sleep(options.get('grace', 0))
+            active = self.network.is_match_active()
+            if (mode == 'disconnect' and not active) or (mode == 'connect' and active):
+                return
         finally:
             self.net_state = None
 
